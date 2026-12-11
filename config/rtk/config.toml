@@ -1,6 +1,9 @@
 [hooks]
-# exclude_commands = ["curl", "playwright"]  # 自動リライトから除外したいコマンド
-
-[tee]
-enabled = true    # コマンド失敗時に生の出力を保存する
-mode = "failures" # "failures" | "always" | "never"
+# 自動の書き換えから外すコマンド。git log はマージコミットを、git branch -a はローカルにもあるリモートのブランチを、案内なしで消すため
+# 正規表現の行は、git の後にオプション（-C <dir>、-c <key=value>、--no-pager など）が入る打ち方を拾う。"git log" の照合はこれを拾わない
+# 経緯: my-claude-code-settings の docs/superpowers/specs/2026-12-11-rtk-silent-elision-design.md
+exclude_commands = [
+    "git log",
+    "git branch",
+    '^git(\s+(-C|-c|--git-dir|--work-tree)\s+\S+|\s+--?[A-Za-z][\w-]*(=\S+)?)*\s+(log|branch)(\s|$)',
+]
