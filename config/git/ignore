@@ -17,6 +17,8 @@
 **/tasks/todo/
 
 # エージェントが作るworktree（my-claude-code-settings の rules/parallel-worktree.md、ADR 0051）。
-# Claude Code は .claude/worktrees/、Codex は .codex/worktrees/ に作る。ネストした子repoにも効かせるため **/ を付ける。
+# Claude Code は .claude/worktrees/、Codex は .codex/worktrees/ に作る。
+# ネストした子repoでは、その子repoのルートから当てはまるので **/ が無くても効く。
+# **/ を付けるのは、repo の中のサブディレクトリ（サブプロジェクトなど）で作ったworktreeにも効かせるため。
 **/.claude/worktrees/
 **/.codex/worktrees/
