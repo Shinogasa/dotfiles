@@ -12,7 +12,7 @@
 **/docs/superpowers/
 .superpowers/
 
-# エージェントがタスクごとに書く使い捨ての作業ファイル（my-claude-code-settings の rules/completion-anchor.md）。
+# エージェントがタスクごとに書く使い捨ての作業ファイル（my-claude-code-settings の rules/fix-completion-criteria.md）。
 # 上と同じアンカー規則なので **/ を付け、ネストしたサブプロジェクト配下にも効かせる。
 **/tasks/todo/
 
