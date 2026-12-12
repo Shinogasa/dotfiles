@@ -78,7 +78,7 @@ brew trust --formula kayac/tap/ecspresso
 | `config/cmux/cmux.json` | cmux ターミナル設定（ショートカット等） | `~/.config/cmux/cmux.json` |
 | `config/cmux/config.ghostty` | cmux 外観設定（フォント・透過等） | `~/Library/Application Support/com.mitchellh.ghostty/config.ghostty` |
 | `config/cmux/hooks/*.sh` | cmux codex 連携フックスクリプト | `~/.cmux/hooks/*.sh` |
-| `config/rtk/config.toml` | rtk（トークン圧縮CLI）設定 | `~/.config/rtk/config.toml` |
+| `config/rtk/config.toml` | rtk（トークン圧縮CLI）設定 | `~/Library/Application Support/rtk/config.toml` |
 | `Brewfile` | Homebrew パッケージ一覧 | — |
 | `setup.sh` | シンボリックリンク作成スクリプト | — |
 | （brew の Docker プラグイン） | `docker compose` / `docker buildx`（[Docker](#dockercolima--brew) 参照） | `~/.docker/cli-plugins/docker-{compose,buildx}` |
