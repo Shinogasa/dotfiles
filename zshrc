@@ -42,6 +42,15 @@ source  $(brew --prefix)/share/zsh-syntax-highlighting/zsh-syntax-highlighting.z
 # starship (must be after zsh-autosuggestions and zsh-syntax-highlighting)
 eval "$(starship init zsh)"
 
+# TUI がマウス報告などを有効にしたまま終わっても、次のプロンプトで端末を元に戻す。
+# 戻さないと、マウスの動きやホイールが `35;1;17M` のような文字としてプロンプトに入る。
+# マウス報告（1000/1002/1003）、その形式（1005/1006/1015/1016）、フォーカス報告（1004）を無効にする
+_reset_terminal_reporting() {
+    printf '\e[?1000l\e[?1002l\e[?1003l\e[?1004l\e[?1005l\e[?1006l\e[?1015l\e[?1016l'
+}
+autoload -Uz add-zsh-hook
+add-zsh-hook precmd _reset_terminal_reporting
+
 #THIS MUST BE AT THE END OF THE FILE FOR SDKMAN TO WORK!!!
 export SDKMAN_DIR="$HOME/.sdkman"
 [[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"
