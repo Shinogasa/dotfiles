@@ -19,6 +19,8 @@ brew "mise"
 brew "node"
 brew "nvm"
 brew "peco"
+# Claude の PDF 読み取り（pdftotext / pdfinfo / pdftoppm）が使う。vips の依存として入るだけにしない
+brew "poppler"
 brew "pnpm"
 # my-claude-code-settings の hook と setup.sh が python3 を使う。awscli の依存として入るだけにしない
 brew "python@3.15"
