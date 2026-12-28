@@ -47,7 +47,6 @@
 	defaultBranch = main
 [pull]
 	rebase = true
+# 後に書いた値が勝つので、端末ごとの設定が必ず優先されるよう [include] はファイルの最後に置く
 [include]
 	path = ~/.gitconfig.local
-[gpg "ssh"]
-	program = /Users/sasakin/.local/bin/ssh-keygen-bitwarden

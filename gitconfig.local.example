@@ -8,6 +8,8 @@
 
 [gpg "ssh"]
 	allowedSignersFile = ~/.ssh/allowedSigners
+	# 標準の ssh-keygen で署名できない端末だけ、代わりに使うプログラムを書く（README の「コミットの署名」を参照）
+	# program = ~/.local/bin/ssh-keygen-bitwarden
 
 [difftool "sourcetree"]
 	cmd = opendiff \"$LOCAL\" \"$REMOTE\"

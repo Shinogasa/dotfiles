@@ -108,8 +108,37 @@ brew trust --formula kayac/tap/ecspresso
 秘匿情報・マシン固有設定は `.local` ファイルに分離し、git 管理しない。
 
 - `~/.zshrc.local` — API キー、トークン、SSH Agent パス
-- `~/.gitconfig.local` — user.name/email、signingkey、credential helper
+- `~/.gitconfig.local` — user.name/email、signingkey、署名用プログラムのパス、credential helper
 - `~/.config/gh/hosts.yml` — gh CLI の OAuth トークン（**取り込み禁止・`.gitignore` で除外**）
+
+## コミットの署名
+
+`gitconfig` は、すべてのコミットに SSH 鍵で署名する（`commit.gpgSign = true`）。署名の準備ができていない端末では、コミットが失敗する。
+
+新しい端末では次の3つを用意する。
+
+1. 署名に使う鍵を Bitwarden に登録し、Bitwarden デスクトップアプリの SSH エージェントを有効にする
+2. `~/.zshrc.local` で、`SSH_AUTH_SOCK` に Bitwarden の SSH エージェントのソケットのパスを設定する
+3. `~/.gitconfig.local` に `signingkey` と `allowedSignersFile` を書き、`allowedSignersFile` が指すファイルに自分の公開鍵を登録する
+
+署名には標準の `ssh-keygen` を使う。GUI から起動したアプリには `~/.zshrc.local` の `SSH_AUTH_SOCK` が渡らず、
+コミットが `Couldn't get agent socket?` で失敗することがある。そのアプリからもコミットする端末では、
+`SSH_AUTH_SOCK` を設定してから `ssh-keygen` を呼ぶスクリプトを用意し、`~/.gitconfig.local` の `[gpg "ssh"]` の `program` にパスを書く。
+スクリプトはこのリポジトリに含まれない。
+
+確認には使い捨てのリポジトリを使う。Bitwarden のロックを外しておき、承認の画面が出たら許可する。
+
+```bash
+d=$(mktemp -d) && git init -q "$d"
+git -C "$d" commit --allow-empty -m test
+git -C "$d" log --show-signature -1   # → Good "git" signature と出れば成功
+
+# SSH_AUTH_SOCK が無い状態でも署名できるか（program を書いた端末だけ）
+env -u SSH_AUTH_SOCK git -C "$d" commit --allow-empty -m test
+
+# 署名に使うプログラム。何も出なければ標準の ssh-keygen
+git config --show-origin --get gpg.ssh.program
+```
 
 ## zshrc が依存するツール
 
