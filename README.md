@@ -123,10 +123,10 @@ brew trust --formula kayac/tap/ecspresso
 
 署名には標準の `ssh-keygen` を使う。GUI から起動したアプリには `~/.zshrc.local` の `SSH_AUTH_SOCK` が渡らず、
 コミットが `Couldn't get agent socket?` で失敗することがある。そのアプリからもコミットする端末では、
-`SSH_AUTH_SOCK` を設定してから `ssh-keygen` を呼ぶスクリプトを用意し、`~/.gitconfig.local` の `[gpg "ssh"]` の `program` にパスを書く。
+`SSH_AUTH_SOCK` を設定してから `ssh-keygen` を呼ぶスクリプトを用意し、`~/.gitconfig.local` の `[gpg "ssh"]` の `program` にそのスクリプトのパスを書く。
 スクリプトはこのリポジトリに含まれない。
 
-確認には使い捨てのリポジトリを使う。Bitwarden のロックを外しておき、承認の画面が出たら許可する。
+署名できることの確認には、使い捨てのリポジトリを使う。Bitwarden のロックを外しておき、承認の画面が出たら許可する。
 
 ```bash
 d=$(mktemp -d) && git init -q "$d"
