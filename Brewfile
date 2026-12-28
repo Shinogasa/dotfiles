@@ -15,6 +15,8 @@ brew "git"
 # work-journal の scripts/mask.py が秘密情報の検出に使う。無いとマスクが「検査できなかった」で止まる
 brew "gitleaks"
 brew "go"
+# my-claude-code-settings の hook が使う。無いと、並行セッションの検出とブランチの遅れの警告が、通知なしで動かない
+brew "jq"
 brew "mise"
 brew "node"
 brew "nvm"
