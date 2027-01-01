@@ -4,6 +4,8 @@ tap "kayac/tap"
 tap "manaflow-ai/cmux"
 brew "awscli"
 brew "colima"
+# Claude Code が timeout を使う。macOS に無いので、入れないと command not found で失敗する
+brew "coreutils"
 brew "direnv"
 brew "docker"
 brew "docker-buildx"
