@@ -22,3 +22,6 @@
 # **/ を付けるのは、repo の中のサブディレクトリ（サブプロジェクトなど）で作ったworktreeにも効かせるため。
 **/.claude/worktrees/
 **/.codex/worktrees/
+
+# Claude Code が .claude/ の下に作る作業用ディレクトリ。中身は Claude Code が管理するので、コミットの対象にしない。
+**/.claude/.cc-writes/
