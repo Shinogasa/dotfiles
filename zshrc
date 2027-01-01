@@ -55,14 +55,24 @@ add-zsh-hook precmd _reset_terminal_reporting
 export SDKMAN_DIR="$HOME/.sdkman"
 [[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"
 
-# エイリアス
-alias g='git'
-alias -g lb='checkout `git branch --no-color | peco --prompt "GIT BRANCH>" | head -n 1 | sed -e "s/^\*\s*//g"`'
+if [[ -n $CLAUDECODE ]]; then
+    # Claude Code の Bash ツールは、この zshrc のエイリアスとオプションを引き継ぐ。
+    # 手で打つためのエイリアスは、エージェントのコマンドの結果を変えるので付けない（ls | wc -l が1多くなるなど）
+    # 一致するファイルが無い * は、bash と同じく文字のまま渡す。既定の nomatch では、grep --include=*.py などが実行前に止まる
+    unsetopt nomatch
+    # rg（14.1.1）は、場所を2つ以上渡すと、リポジトリの .gitignore を適用しないことがある（実行のたびに変わる）。
+    # そのとき、.gitignore で打ち消した docs/superpowers/ をグローバル gitignore が隠し、知らせなしに結果から抜ける
+    alias rg='rg --no-ignore-global'
+else
+    # エイリアス
+    alias g='git'
+    alias -g lb='checkout `git branch --no-color | peco --prompt "GIT BRANCH>" | head -n 1 | sed -e "s/^\*\s*//g"`'
 
-alias ..='cd ..'
-alias ls='ls -lGFhA'
+    alias ..='cd ..'
+    alias ls='ls -lGFhA'
 
-alias tf='terraform'
+    alias tf='terraform'
+fi
 
 # git index.lockが残った時に安全に削除
 gun() {
